@@ -176,7 +176,8 @@ for n, lon, lat in PINS:
 
 # ================= NUMBERS RAIL =================
 RX, RY, RW = 686, 240, 322
-d.rounded_rectangle([RX, RY, RX + RW, RY + MAP_H], radius=6, fill=NAVY, outline=LINE)
+NUM_H = 224  # shorter than the map box so the regions strip fits below it
+d.rounded_rectangle([RX, RY, RX + RW, RY + NUM_H], radius=6, fill=NAVY, outline=LINE)
 d.text((RX + 12, RY + 8), "THE DAY IN NUMBERS", font=F_SEC, fill=(255, 196, 66))
 NUMS = [
     ("-14%", "Bitcoin, to a two-year low"),
@@ -188,13 +189,15 @@ NUMS = [
     ("$78bn", "AI startup Cognition's value"),
     ("$415m", "Oscars' YouTube deal, 5 years"),
 ]
-ny = RY + 32
+ny = RY + 28
 for fig, lbl in NUMS:
     d.text((RX + 12, ny), fig, font=F_NUM_BIG, fill=(255, 255, 255))
     d.text((RX + 108, ny + 5), lbl, font=F_NUM_LBL, fill=(196, 212, 228))
-    ny += 26
-d.text((RX + 12, RY + MAP_H - 20), "Regions: N. America  •  Europe  •  Middle East  •  Asia-Pacific",
-       font=F_NUM_LBL, fill=(196, 212, 228))
+    ny += 24
+# Regions strip sits in clear space BELOW the numbers box (box bottom
+# RY+NUM_H=464; timeline box starts at 496), never inside the rail.
+d.text((RX + 12, RY + NUM_H + 4), "Regions: N. America  •  Europe  •  Middle East  •  Asia-Pacific",
+       font=F_NUM_LBL, fill=NAVY)
 
 # ================= UTC TIMELINE =================
 TY = 496
